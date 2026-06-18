@@ -1,0 +1,183 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/static/output.css" rel="stylesheet">
+</head>
+<style>
+  input{
+    width: auto;
+  }
+</style>
+<body class="w-full h-screen fixed text-white text-[15px]">
+  <div class="w-full h-screen fixed bg-[linear-gradient(rgb(20,20,40),rgb(60,60,80))] overflow-auto">
+    <h1 class="m-auto font-black mb-10 mt-5">GESTIONNAIRE DE BASE DE DONNÉE DES CHANSONS</h1>  
+    <a href="/" class="w-auto fixed top-[10px] right-[10px]">
+     <div class="bg-[radial-gradient(rgb(40,40,60),rgb(40,40,80))] p-[5px_10px] border-2 w-auto">
+       Table artiste
+     </div>   
+    </a> 
+    <div class="flex justify-around">
+        <table class="m-auto w-auto border-collapse text-center">
+            <tr class="text-center uppercase">
+              <% for (i = 0; i < resultat2.length; i++){ %>
+                <th class="border-yellow-500 border-collapse border-[4px] text-center p-[10px_5px]"><%= resultat2[i].COLUMN_NAME %></th>
+              <% } %>
+                <th class="border-yellow-500 border-collapse border-[4px]">Suppression</th>
+                <th class="border-yellow-500 border-collapse border-[4px]">Modification</th>                            
+                <td>
+                    <button onclick="nouveauColonne()" class="cursor-pointer rounded-[12px] p-[10px_15px] text-yellow-500 font-black hover:bg-[rgb(225,235,235)] bg-[rgb(255,255,255)]  m-auto">
+                      Ajouter
+                  </button>
+                         
+                            <div class="flex absolute hidden" id="ajouterColonne">
+                              <form action="/ajoutcolonnePourT_chanson" method="post">
+                                <input type="text" name="nomColonne" placeholder="nom de la colonne" 
+                                style="outline: none;" class="p-[5px] border-b-yellow-500 border-b-2 outline-transparent">
+                                <select name="choixType" id="choixType" class="border-white border-2 p-[5px]">
+                                  <option value="INT">Entier</option>
+                                  <option value="VARCHAR">Caractère</option>
+                                  <option value="FLOAT">Réel</option>
+                                </select>
+                                <input type="number" name="nombrecar" id="nombreCar" placeholder="nombre de caractère" 
+                                style="outline: none;" value="0" class="hidden rounded-[10px] p-[5px] border-yellow-500 border-b-2 outline-transparent">                                
+                                <br>
+                                <input class="hidden" type="text" name="typeDonnee" id="typeDonnee">
+                                <button  class="m-auto p-[5px] bg-white text-black font-black 
+                                hover:bg-[rgb(210,210,220)] rounded-[10px] mt-[5px]">
+                                  Enregistrer
+                                </button>
+                                </form>
+                            </div>  
+
+                </td>
+            </tr>
+            
+            <%
+            
+            for (i = 0; i < resultat.length; i++){
+                          
+            %>
+                
+            <tr class=" text-right">
+                <form action="/modifierPourT_chanson" method="post">
+                  <%   for (j = 0; j < resultat2.length; j++){%>
+                    <% if (resultat2[j].COLUMN_NAME != "id"){ %>
+                    <td class="border-yellow-500 border-collapse border-[3px] text-right">
+                      <input type="text" class=" border-white border-2 text-center p-[10px_10px] w-auto" name="<%= resultat2[j].COLUMN_NAME %>1"
+                       value="<%= resultat[i][resultat2[j].COLUMN_NAME] %>">
+                      
+                        
+                      
+                      </td>
+                      <% }else{ %>
+                      <td class="border-yellow-500 border-collapse border-[3px] text-right">
+                        <input type="number" class="hidden text-center p-[10px_10px] w-auto" name="<%= resultat2[j].COLUMN_NAME %>1"
+                         value="<%= resultat[i][resultat2[j].COLUMN_NAME] %>">
+                         <div class="text-center"><%= resultat[i][resultat2[j].COLUMN_NAME] %></div>
+                      </td>
+                      <% } %>
+                      <% } %>
+                    <td class="border-yellow-500 border-collapse border-[3px] text-right">
+                        <a href="/supprimer/<%= resultat[i].id %>">
+                          <div  class="rounded-[20px] w-full h-full m-auto text-center bg-yellow-400
+                          hover:bg-yellow-600 border-groove border-2 font-black p-[9px_10px]"> Supprimer</div>
+                        </a>
+                    </td>
+                    <td class="border-yellow-500 border-collapse border-[3px] text-right">
+                      
+                        <button class="rounded-[15px] w-full h-full m-auto text-center bg-[linear-gradient(rgb(10,10,30),rgb(20,20,40))] 
+                          hover:bg-[linear-gradient(rgb(40,40,60),rgb(50,50,70))] border-groove border-2 p-[8px_10px]">Modifier</button>
+                    </td>
+                    <td></td>
+                </form> 
+            </tr>
+    
+            <%   
+
+            }
+            %>       
+             <tr>
+              <form action="/savePourT_chanson" method="post">
+                
+                  <% for (i = 0; i < resultat2.length; i++){ 
+                    if (resultat2[i].COLUMN_NAME != "id" ){%>
+                   <td> 
+                    <input style="outline: none;" class="text-center p-[7px] w-auto border-b-yellow-500 border-b-2 
+                    pl-[3px]" type="text" name="<%= resultat2[i].COLUMN_NAME %>" placeholder="Entrez <%= resultat2[i].COLUMN_NAME %> ici">
+                  </td>    
+                  <% }else{ %>
+                    <td>
+                     <div><%= resultat2[i].COLUMN_NAME %> en automatique</div>
+                    </td> 
+                  <% }
+                    } %>
+                  <td>
+                    <button class="m-auto p-[10px_20px] bg-white text-black font-black hover:bg-[rgb(210,210,220)] 
+                    rounded-[10px]">Sauvergarder</button>
+                  </td>
+                </form>              
+            </tr>            
+
+            <tr>
+              <%   for (j = 0; j < resultat2.length; j++){%>
+                <td>
+                  <a href="/supprimerColonnePourT_chanson/<%= resultat2[j].COLUMN_NAME %>">
+                    <div  class="rounded-[20px] w-full h-full m-auto text-center bg-yellow-400
+                          hover:bg-yellow-600 border-groove border-2 font-black p-[5px] mb-10">
+                      Supprimer
+                    </div>  
+                    </a>
+                </td>
+              <% } %>  
+            </tr>            
+        </table>
+        
+      </div>
+
+    </div>  
+    <script>
+      let ajouterColonne = document.getElementById('ajouterColonne')
+      const choixType = document.getElementById('choixType')
+      let typeDonnee = document.getElementById('typeDonnee')
+      function nouveauColonne(){
+        if (ajouterColonne.style.display != "flex"){
+          ajouterColonne.style.display = "flex"
+          
+        }else{
+          ajouterColonne.style.display = "none"
+          
+        }
+        
+      }
+      const nombreCar = document.getElementById('nombreCar')
+
+      choixType.addEventListener("change", () => {
+        if (choixType.value === "VARCHAR") {
+          nombreCar.style.display = "flex"
+          
+        }
+        else{
+          nombreCar.style.display = "none"
+          typeDonnee.value = choixType.value
+        }
+
+      })
+      if (choixType.value != "varchar") {
+         typeDonnee.value = choixType.value
+      }
+      nombreCar.addEventListener('input', () => {
+        if (nombreCar.value > 0){
+         
+          typeDonnee.value = choixType.value+"("+nombreCar.value+")"
+        }else{
+          alert("entrez des n appartient |N* ")
+        }
+      })
+
+      
+    </script>
+</body>
+
+</html>

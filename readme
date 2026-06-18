@@ -1,3 +1,14 @@
 npx @tailwindcss/cli -i ./frontend/static/input.css -o ./frontend/static/output.css --watch
 
 SELECT COLUMN_NAME from INFORMATION_SCHEMA.COLUMNS where TABLE_NAME = "t_artiste";
+
+La formation que vous dévez savoir avant d'utiliser ce programme :
+ Fonction: 
+-   il vous permet de faire la gestion des valeurs et de table sur la base de donnée
+-   le nom de la base et bdd_musique
+-   les tables utiliser ici sont t_artiste et t_chanson
+-   Pour c'est des colonnes et des lignes, ils s'adaptent selon le nombre de colonne ou 
+    ligne de votre base (C'est que ce sont des variables)
+-   Pour modifier les valeurs des cellules vous les sélectionnent la cellule que vous voulez
+    modifier et cliquent sur "modifier" tout à droite, cela est valable pour chaque ligne que 
+    vous voyez le bouton "modifier"         

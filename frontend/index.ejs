@@ -5,36 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="/static/output.css" rel="stylesheet">
 </head>
+<style>
+  input{
+    width: auto;
+  }
+</style>
 <body class="w-full h-screen fixed text-white text-[15px]">
   <div class="w-full h-screen fixed bg-[linear-gradient(rgb(20,20,40),rgb(60,60,80))] overflow-auto">
-    <form action="/save" method="post">
-      <div class="w-[50%] text-[15px] mb-[30px]">
-        <% for (i = 1; i < resultat2.length; i++){ %>
-          <label for="" class="uppercase"><%= resultat2[i].COLUMN_NAME %>: </label>
-          <input style="outline: none;" class="p-[7px] w-full border-b-yellow-500 border-b-2 
-           pl-[3px]"
-           type="text" name="<%= resultat2[i].COLUMN_NAME %>"> <br>
-        <% } %>
-        <div class="w-full text-center mt-[10px]">
-          <button class="m-auto p-[10px_20px] bg-white text-black font-black hover:bg-[rgb(210,210,220)] 
-          rounded-[10px]">Envoyer</button>
-        </div>
-      </div>
-    </form>
-      <div class="flex justify-around">
+    <h1 class="m-auto font-black mb-10 mt-5">GESTIONNAIRE DE BASE DE DONNÉE DES ARTISTES</h1>  
+    <div class="flex justify-around">
         <table class="m-auto w-auto border-collapse text-center">
-            <tr class="text-center">
-              <% for (i = 1; i < resultat2.length; i++){ %>
-                <th class="border-yellow-500 border-collapse border-[3px] text-center p-[10px_5px]"><%= resultat2[i].COLUMN_NAME %></th>
+            <tr class="text-center uppercase">
+              <% for (i = 0; i < resultat2.length; i++){ %>
+                <th class="border-yellow-500 border-collapse border-[4px] text-center p-[10px_5px]"><%= resultat2[i].COLUMN_NAME %></th>
               <% } %>
-                <th class="border-yellow-500 border-collapse border-[3px]">Suppression</th>
-                <th class="border-yellow-500 border-collapse border-[3px]">Modification</th>                            
+                <th class="border-yellow-500 border-collapse border-[4px]">Suppression</th>
+                <th class="border-yellow-500 border-collapse border-[4px]">Modification</th>                            
                 <td>
                     <button onclick="nouveauColonne()" class="cursor-pointer rounded-[12px] p-[10px_15px] text-yellow-500 font-black hover:bg-[rgb(225,235,235)] bg-[rgb(255,255,255)]  m-auto">
                       Ajouter
                   </button>
                          
-                            <div class="flex hidden fixed" id="ajouterColonne">
+                            <div class="flex absolute hidden" id="ajouterColonne">
                               <form action="/ajoutcolonne" method="post">
                                 <input type="text" name="nomColonne" placeholder="nom de la colonne" 
                                 style="outline: none;" class="p-[5px] border-b-yellow-500 border-b-2 outline-transparent">
@@ -65,12 +57,23 @@
                 
             <tr class=" text-right">
                 <form action="/modifier" method="post">
-                  <td style="display: none;" class="border-yellow-500 border-collapse
-                  border-[3px]  text-center p-[10px_10px]"><input name="id1" value="<%= resultat[i].id %>"></td>
-                  <%   for (j = 1; j < resultat2.length; j++){%>
+                  <%   for (j = 0; j < resultat2.length; j++){%>
+                    <% if (resultat2[j].COLUMN_NAME != "id"){ %>
                     <td class="border-yellow-500 border-collapse border-[3px] text-right">
-                      <input class="text-center p-[10px_10px]" name="<%= resultat2[j].COLUMN_NAME %>1" value="<%= resultat[i][resultat2[j].COLUMN_NAME] %>"></td>
-                    <% } %>
+                      <input type="text" class="text-center p-[10px_10px] w-auto border-white border-2" name="<%= resultat2[j].COLUMN_NAME %>1"
+                       value="<%= resultat[i][resultat2[j].COLUMN_NAME] %>">
+                      
+                        
+                      
+                      </td>
+                      <% }else{ %>
+                      <td class="border-yellow-500 border-collapse border-[3px] text-right">
+                        <input type="number" class="hidden text-center p-[10px_10px] w-auto" name="<%= resultat2[j].COLUMN_NAME %>1"
+                         value="<%= resultat[i][resultat2[j].COLUMN_NAME] %>">
+                         <div class="text-center"><%= resultat[i][resultat2[j].COLUMN_NAME] %></div>
+                      </td>
+                      <% } %>
+                      <% } %>
                     <td class="border-yellow-500 border-collapse border-[3px] text-right">
                         <a href="/supprimer/<%= resultat[i].id %>">
                           <div  class="rounded-[20px] w-full h-full m-auto text-center bg-yellow-400
@@ -85,21 +88,53 @@
                     <td></td>
                 </form> 
             </tr>
+    
             <%   
 
             }
-            %>
+            %>       
+             <tr>
+              <form action="/save" method="post">
+                
+                  <% for (i = 0; i < resultat2.length; i++){ 
+                    if (resultat2[i].COLUMN_NAME != "id" ){%>
+                   <td> 
+                    <input style="outline: none;" class="text-center p-[7px] w-auto border-b-yellow-500 border-b-2 
+                    pl-[3px]" type="text" name="<%= resultat2[i].COLUMN_NAME %>" placeholder="Entrez <%= resultat2[i].COLUMN_NAME %> ici">
+                  </td>    
+                  <% }else{ %>
+                    <td>
+                     <div><%= resultat2[i].COLUMN_NAME %> en automatique</div>
+                    </td> 
+                  <% }
+                    } %>
+                  <td>
+                    <button class="m-auto p-[10px_20px] bg-white text-black font-black hover:bg-[rgb(210,210,220)] 
+                    rounded-[10px]">Sauvergarder</button>
+                  </td>
+                </form>              
+            </tr>            
+
             <tr>
-              <%   for (j = 1; j < resultat2.length; j++){%>
+              <%   for (j = 0; j < resultat2.length; j++){%>
                 <td>
-                  <a href="/supprimerColonne/<%= resultat2[j].COLUMN_NAME %>">Supprimer</a>
+                  <a href="/supprimerColonne/<%= resultat2[j].COLUMN_NAME %>">
+                    <div  class="rounded-[20px] w-full h-full m-auto text-center bg-yellow-400
+                          hover:bg-yellow-600 border-groove border-2 font-black p-[5px] mb-10">
+                      Supprimer
+                    </div>  
+                    </a>
                 </td>
               <% } %>  
             </tr>            
         </table>
         
       </div>
-
+    <a href="/PourT_chanson" class="w-auto fixed top-[10px] right-[10px]">
+     <div class="bg-[radial-gradient(rgb(40,40,60),rgb(40,40,80))] p-[5px_10px] border-2 w-auto">
+       Table chanson
+     </div>
+     </a>
     </div>  
     <script>
       let ajouterColonne = document.getElementById('ajouterColonne')

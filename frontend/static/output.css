@@ -12,6 +12,7 @@
     --color-yellow-600: oklch(68.1% 0.162 75.834);
     --color-black: #000;
     --color-white: #fff;
+    --spacing: 0.25rem;
     --font-weight-black: 900;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
@@ -166,20 +167,29 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
   .fixed {
     position: fixed;
+  }
+  .top-\[10px\] {
+    top: 10px;
+  }
+  .right-\[10px\] {
+    right: 10px;
   }
   .m-auto {
     margin: auto;
   }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
   .mt-\[5px\] {
     margin-top: 5px;
   }
-  .mt-\[10px\] {
-    margin-top: 10px;
-  }
-  .mb-\[30px\] {
-    margin-bottom: 30px;
+  .mb-10 {
+    margin-bottom: calc(var(--spacing) * 10);
   }
   .flex {
     display: flex;
@@ -196,9 +206,6 @@
   .h-screen {
     height: 100vh;
   }
-  .w-\[50\%\] {
-    width: 50%;
-  }
   .w-auto {
     width: auto;
   }
@@ -210,6 +217,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .resize {
+    resize: both;
   }
   .justify-around {
     justify-content: space-around;
@@ -229,6 +239,10 @@
   .rounded-\[20px\] {
     border-radius: 20px;
   }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
   .border-2 {
     border-style: var(--tw-border-style);
     border-width: 2px;
@@ -236,6 +250,10 @@
   .border-\[3px\] {
     border-style: var(--tw-border-style);
     border-width: 3px;
+  }
+  .border-\[4px\] {
+    border-style: var(--tw-border-style);
+    border-width: 4px;
   }
   .border-b-2 {
     border-bottom-style: var(--tw-border-style);
@@ -265,8 +283,14 @@
   .bg-\[linear-gradient\(rgb\(20\,20\,40\)\,rgb\(60\,60\,80\)\)\] {
     background-image: linear-gradient(rgb(20,20,40),rgb(60,60,80));
   }
+  .bg-\[radial-gradient\(rgb\(40\,40\,60\)\,rgb\(40\,40\,80\)\)\] {
+    background-image: radial-gradient(rgb(40,40,60),rgb(40,40,80));
+  }
   .p-\[5px\] {
     padding: 5px;
+  }
+  .p-\[5px_10px\] {
+    padding: 5px 10px;
   }
   .p-\[7px\] {
     padding: 7px;
@@ -316,6 +340,9 @@
   }
   .uppercase {
     text-transform: uppercase;
+  }
+  .underline {
+    text-decoration-line: underline;
   }
   .outline {
     outline-style: var(--tw-outline-style);
